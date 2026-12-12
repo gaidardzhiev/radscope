@@ -234,7 +234,7 @@ Both exit with status 3 when a test fails. With about fifteen comparisons at p =
 
 Transformations that the commands do not provide are written in a small language and run with `radscope run`. A program is a list of rules applied to each record, timers that tick in data time, and `begin` and `end` actions:
 
-```
+```awk
 var n = 0;
 var us = 0;
 key == "dpc" { n += $n; us += $us; }
@@ -493,7 +493,7 @@ Rad Pro, https://github.com/Gissio/radpro; MARLAP, EPA 402-B-04-001C, chapter 20
 
 ## BUGS
 
-No component has been tested by an experiment on a real counter, GPS receiver, modem, watchdog device or ARM board. Accuracy, sensitivity, dead time and energy response of any counter are unknown to *radscope*.
+No component has been tested by an experiment on a real GPS receiver, modem, watchdog device or the custom Linux ARM board that this software will live on in the future. Accuracy, sensitivity, dead time and energy response of any counter are unknown to *radscope*.
 
 The pulse timestamp firmware has never run on a chip. That the tube input is the capture input of the timer on the CH32F203 was taken from the STM32F103, whose layout the port follows; no data sheet of the CH32F203 was consulted.
 
