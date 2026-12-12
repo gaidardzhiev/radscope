@@ -1,0 +1,33 @@
+# radscope layout
+# Copyright (C) 2026 Ivan Gaydardzhiev
+# SPDX-License-Identifier: GPL-3.0-only
+
+# Distributions, detectors, dispersion and correlation. `in' needs pulse records for the
+# interval views, which say so otherwise. `counts' are bins of real timestamps.
+default in !radscope src fake -P -S 11 -T 7200 -b 600 -d 120 -s 5400:1.3
+default tocounts radscope run %{dir}/prog/bin.rad
+source in %{in}
+source counts @in %{tocounts}
+source det @counts radscope detect -v -L 1800 -R 1.3
+source roll{} @counts radscope stat -w {} -L 1800
+workspace distributions
+layout col(row(1,2,3),row(4,5,6))
+pane 1 main in hist -k pulse -f ticks -d -D exp -n 60 -t "intervals between pulses in us, and exponential" -L y
+pane 2 main counts hist -p 10 -t "pulses in 10 s, and Poisson"
+pane 3 main counts disp -p 1 -L y -t "index of dispersion"
+pane 4 main counts corr -p 10 -t "autocorrelation, bins of 10 s"
+pane 5 main in raster -p 5 -t "pulses, one row for 5 s"
+pane 6 main counts recur -p 60 -t "recurrence of the rate"
+workspace detectors
+layout col(row(1,2),row(3,4),5)
+pane 1 main det strip -k det -F '@kind == "cusum"' -f s,h -t "CUSUM and its threshold"
+pane 2 main det strip -k det -F '@kind == "sprt"' -f s,h -t "SPRT and its threshold"
+pane 3 main counts strip -p 60 -b 1800 -t "rate, 60 s"
+pane 4 main counts heat -t "distribution of the rate over time"
+pane 5 main det log -k det -F '@st != "ok"' -t "detector events"
+workspace frequency
+layout col(1,row(2,3))
+pane 1 main counts waterfall
+pane 2 main counts spectrum
+pane 3 main counts polar -P 600 -t "by phase of 600 s"
+workspace distributions

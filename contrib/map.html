@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<!-- Copyright (C) 2026 Ivan Gaydardzhiev
+SPDX-License-Identifier: GPL-3.0-only -->
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src https://tile.openstreetmap.org">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>radscope cells</title>
+<style>
+html,body{margin:0;height:100%;font:14px/1.4 system-ui,sans-serif;color:#222;background:#e8e8e4}
+body{display:flex;flex-direction:column}
+#bar{display:flex;flex-wrap:wrap;gap:.6em 1.2em;align-items:center;padding:.5em .8em;background:#fff;border-bottom:1px solid #bbb}
+#box{position:relative;flex:1;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#info{position:absolute;left:.6em;bottom:.6em;background:#fffd;padding:.4em .7em;border:1px solid #bbb;white-space:pre-line;pointer-events:none}
+#info:empty{display:none}
+#att{position:absolute;right:0;bottom:0;background:#fffc;padding:.1em .5em;font-size:12px}
+.k{display:inline-block;width:.9em;height:.9em;margin:0 .3em 0 .8em;vertical-align:-.1em;border:1px solid #0004}
+</style>
+</head>
+<body>
+<div id="bar">
+<label>GeoJSON <input type="file" id="file" accept=".geojson,.json"></label>
+<label><input type="checkbox" id="tiles"> OpenStreetMap background (tells openstreetmap.org which area you look at)</label>
+<button id="fit" type="button">Fit</button>
+<span id="key"></span>
+</div>
+<div id="box"><canvas id="c"></canvas><div id="info"></div><div id="att"></div></div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const col = {insufficient: "#888888", background: "#009664", elevated: "#f08c28", confirmed: "#e62878"};
+const c = $("c"), g = c.getContext("2d"), cache = new Map();
+let feats = [], z = 2, cx = 0.5, cy = 0.5, drag = null, moved = false, W = 0, H = 0;
+for (const k in col) {
+	const s = document.createElement("span");
+	s.className = "k";
+	s.style.background = col[k];
+	$("key").append(s, k);
+}
+const mx = lon => lon / 360 + 0.5;
+const my = lat => {
+	const p = Math.max(-85.0511, Math.min(85.0511, lat)) * Math.PI / 180;
+	return 0.5 - Math.log(Math.tan(Math.PI / 4 + p / 2)) / (2 * Math.PI);
+};
+const size = () => 256 * 2 ** z;
+const sx = x => (x - Math.round(x - cx) - cx) * size() + W / 2;
+const sy = y => (y - cy) * size() + H / 2;
+let queued = false;
+const draw = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+function tile(t, x, y) {
+	const k = t + "/" + x + "/" + y;
+	let i = cache.get(k);
+	if (!i) {
+		i = new Image();
+		i.onload = draw;
+		i.src = "https://tile.openstreetmap.org/" + k + ".png";
+		cache.set(k, i);
+		if (cache.size > 400)
+			cache.delete(cache.keys().next().value);
+	}
+	return i.complete && i.naturalWidth ? i : null;
+}
+function rings(q) {
+	if (q.type === "Polygon" || q.type === "MultiLineString") return q.coordinates;
+	if (q.type === "MultiPolygon") return q.coordinates.flat();
+	if (q.type === "LineString") return [q.coordinates];
+	if (q.type === "Point") return [[q.coordinates]];
+	return [];
+}
+function path(r) {
+	const x0 = mx(r[0][0]), X0 = sx(x0);
+	r.forEach((p, i) => g[i ? "lineTo" : "moveTo"](X0 + (mx(p[0]) - x0) * size(), sy(my(p[1]))));
+}
+function paint() {
+	queued = false;
+	const d = window.devicePixelRatio || 1;
+	W = c.clientWidth;
+	H = c.clientHeight;
+	c.width = W * d;
+	c.height = H * d;
+	g.setTransform(d, 0, 0, d, 0, 0);
+	if ($("tiles").checked) {
+		const t = Math.max(0, Math.min(19, Math.round(z))), n = 2 ** t, s = size() / n;
+		const x0 = cx * n - W / 2 / s, y0 = cy * n - H / 2 / s;
+		for (let y = Math.max(0, Math.floor(y0)); y < Math.min(n, y0 + H / s); y++)
+			for (let x = Math.floor(x0); x < x0 + W / s; x++) {
+				const i = tile(t, ((x % n) + n) % n, y);
+				if (i) g.drawImage(i, (x - x0) * s, (y - y0) * s, s + 0.5, s + 0.5);
+			}
+	}
+	for (const f of feats) {
+		const k = col[f.properties.verdict];
+		g.beginPath();
+		if (f.geometry.type === "Point")
+			g.arc(sx(mx(f.geometry.coordinates[0])), sy(my(f.geometry.coordinates[1])), 5, 0, 7);
+		else
+			rings(f.geometry).forEach(r => r.length && path(r));
+		g.strokeStyle = k || "#2858c8";
+		g.lineWidth = k ? 1 : 2;
+		if (k) {
+			g.globalAlpha = 0.55;
+			g.fillStyle = k;
+			g.fill("evenodd");
+			g.globalAlpha = 1;
+		}
+		g.stroke();
+	}
+}
+function fit() {
+	let a = Infinity, b = -Infinity, s = Infinity, n = -Infinity, ref = null;
+	for (const f of feats) for (const r of rings(f.geometry)) for (const p of r) {
+		let x = mx(p[0]);
+		const y = my(p[1]);
+		if (ref === null) ref = x;
+		x -= Math.round(x - ref);
+		a = Math.min(a, x); b = Math.max(b, x); s = Math.min(s, y); n = Math.max(n, y);
+	}
+	if (ref === null) return;
+	cx = (a + b) / 2;
+	cy = (s + n) / 2;
+	z = Math.max(0, Math.min(19, Math.log2(Math.min(c.clientWidth / 256 / Math.max(b - a, 1e-9), c.clientHeight / 256 / Math.max(n - s, 1e-9)) * 0.9)));
+	draw();
+}
+function hit(X, Y) {
+	for (let i = feats.length - 1; i >= 0; i--) {
+		const f = feats[i];
+		if (!col[f.properties.verdict]) continue;
+		if (f.geometry.type === "Point") {
+			if (Math.hypot(sx(mx(f.geometry.coordinates[0])) - X, sy(my(f.geometry.coordinates[1])) - Y) < 7) return f;
+			continue;
+		}
+		g.beginPath();
+		g.save();
+		g.setTransform(1, 0, 0, 1, 0, 0);
+		rings(f.geometry).forEach(r => r.length && path(r));
+		const h = g.isPointInPath(X, Y, "evenodd");
+		g.restore();
+		if (h) return f;
+	}
+	return null;
+}
+function show(f) {
+	if (!f) { $("info").textContent = ""; return; }
+	const p = f.properties, n = (x, k) => Number(x).toFixed(k);
+	$("info").textContent = [p.verdict, p.pulses + " pulses in " + n(p.seconds, 1) + " s",
+		n(p.cpm, 1) + " CPM, interval " + n(p.cpm_lo, 1) + " to " + n(p.cpm_hi, 1),
+		"cell " + p.cell_m + " m" + (p.days ? ", " + p.days + " day(s)" : "")].join("\n");
+}
+$("file").onchange = async e => {
+	const f = e.target.files[0];
+	if (!f) return;
+	try {
+		const j = JSON.parse(await f.text());
+		feats = (j.features || []).filter(x => x && x.geometry && x.properties);
+		$("info").textContent = feats.length ? "" : "no features in this file";
+		fit();
+	} catch (x) {
+		feats = [];
+		$("info").textContent = "not GeoJSON: " + x.message;
+		draw();
+	}
+};
+$("tiles").onchange = () => {
+	$("att").innerHTML = $("tiles").checked ? '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' : "";
+	draw();
+};
+$("fit").onclick = fit;
+c.onpointerdown = e => { drag = [e.clientX, e.clientY]; moved = false; c.setPointerCapture(e.pointerId); };
+c.onpointermove = e => {
+	if (!drag) return;
+	const dx = e.clientX - drag[0], dy = e.clientY - drag[1];
+	if (!moved && Math.hypot(dx, dy) < 4) return;
+	moved = true;
+	cx = (((cx - dx / size()) % 1) + 1) % 1;
+	cy = Math.max(0, Math.min(1, cy - dy / size()));
+	drag = [e.clientX, e.clientY];
+	draw();
+};
+c.onpointerup = e => {
+	if (drag && !moved) {
+		const r = c.getBoundingClientRect();
+		show(hit(e.clientX - r.left, e.clientY - r.top));
+	}
+	drag = null;
+};
+c.addEventListener("wheel", e => {
+	e.preventDefault();
+	const r = c.getBoundingClientRect(), X = e.clientX - r.left - W / 2, Y = e.clientY - r.top - H / 2, o = size();
+	z = Math.max(0, Math.min(19, z - e.deltaY / 400));
+	cx += X / o - X / size();
+	cy = Math.max(0, Math.min(1, cy + Y / o - Y / size()));
+	draw();
+}, {passive: false});
+window.onresize = draw;
+draw();
+</script>
+</body>
+</html>

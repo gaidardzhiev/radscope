@@ -1,0 +1,14 @@
+# radscope layout
+# Copyright (C) 2026 Ivan Gaydardzhiev
+# SPDX-License-Identifier: GPL-3.0-only
+
+# Records as they arrive, the exchanges with the device, and what went wrong. The default
+# runs the real driver against the emulated device.
+default in !d=$(mktemp -d) && trap 'rm -rf "$d"; kill 0' EXIT && { radscope emu -l "$d/tty" -f frag%7 -f corrupt%31 & } && sleep 0.5 && radscope src gc03 "$d/tty" 0.25
+source in %{in}
+workspace raw
+layout col(2:1,row(2,3),4)
+pane 1 main in raw -t "all records"
+pane 2 main in raw -k raw -t "exchanges with the device"
+pane 3 main in hist -k raw -f lat_us -D none -t "latency of exchanges, us"
+pane 4 main in log -t "events"

@@ -1,0 +1,51 @@
+# Copyright (C) 2026 Ivan Gaydardzhiev
+# SPDX-License-Identifier: GPL-3.0-only
+
+# Health monitor: battery, lost polls, gaps, silence of the tube.
+var batlow = 3.5;
+var lossmax = 0.01;
+var last = 0;
+var polls = 0;
+var missed = 0;
+var gaps = 0;
+var down = 0;
+var volts = 0;
+var zero = 0;
+var rate = 0;
+var low = 0;
+
+begin { volts = nan(); rate = nan(); }
+key == "bat" {
+	volts = $volts;
+	if ($volts < batlow && !low) {
+		low = 1;
+		alert("battery", "warn", fmt("battery at %.2f V", $volts));
+	}
+	if ($volts > batlow + 0.1)
+		low = 0;
+}
+key == "poll" { polls += $polls; missed += $missed; }
+key == "gap" {
+	gaps += 1;
+	down += $t1 - $t0;
+	alert("gap", "warn", fmt("%s: %.0f s without data, %s", src, $t1 - $t0, @reason));
+}
+key == "dpc" && $us > 0 {
+	last = time;
+	if ($n == 0)
+		zero += $us / 1e6;
+	else
+		zero = 0;
+	rate = base(0, $n, $us);
+	if (rate > 0 && exp(-rate * zero) < 1e-9) {
+		alert("silent", "alarm", fmt("no pulse for %.0f s at a background of %.1f CPM", zero, rate * 60));
+		zero = 0;
+	}
+}
+every 60 {
+	emit("hstat", time - last, fmt("%.2f", volts), polls, missed, gaps, down);
+	if (polls >= 60 && missed / (polls + missed) > lossmax)
+		alert("loss", "warn", fmt("%d of %d polls lost", missed, polls + missed));
+	polls = 0;
+	missed = 0;
+}

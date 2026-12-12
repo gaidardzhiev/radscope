@@ -1,0 +1,11 @@
+# radscope layout
+# Copyright (C) 2026 Ivan Gaydardzhiev
+# SPDX-License-Identifier: GPL-3.0-only
+
+# `simple' with a counter on this computer. Reading is read-only for the device. The readings
+# are kept in `data', so that the usual level is known again after a restart. The counter may be
+# plugged in later.
+default tty /dev/ttyACM0
+default data $HOME/radscope-data
+default in !mkdir -p "%{data}" && { while :; do radscope src gc03 "%{tty}"; sleep 5; done | radscope log -q "%{data}" & } && exec radscope replay -F "%{data}"
+load simple

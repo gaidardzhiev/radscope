@@ -1,0 +1,24 @@
+map
+
+                             ▗▄▄▖▗▄▞▙▖                                   ▗▄▄▖▗▄▞
+▖▄▟█ ▗▗▄▖                  ▗███▟▛▀▀ ▀█▛   ▄▄▖▄▟█ ▗▗▄▖                  ▗███▟▛▀▀
+    ▖▘▗▜█▄    ▖          ▄▟█████     █   ██▛    ▖▘▗▜█▄    ▖          ▄▟█████
+  ▟▛▙·Dikson▐█▀     Resolute··Arctic Bay  ▌   ▟▛▙▟█▀▚█▄▄▐█▀         ▐█████▙▝▀▖
+·Murmansk  ▛·Nizhneyansk▜███████▄█  Tromsø·█·Murmansk  ▛▀▀▀▜▜▜▙▄▛▀▜▟▜███████▄█
+·Archangel▄Anadyr·▜█▙·Anchorage█▌▜▟▀ Oslo··Stockholm █▄█ ▄▄▄▄·Anadyr▝█▙▟▟▜██▌▜▟▀
+·Moscow▄·Bratsk█▚Juneau·▄▘·Edmonton   ▐·London▙▄·Nur-Sultan█▚▄▄█▛▘ ▜▄▘▀▜▀▜▛▜█▖
+Ürümqi·▜▄█·Beijing    Chicago··New York▀▟▀█·Istanbul▄█·Beijing      ▐▛▀▜▀▜▟▀▜▀
+█·Riyadh▙▄·Shanghai      ·Los Angeles▐▟·Fez·Cairo█▄▀▙▄·Shanghai      ▜▀▄▟▀█
+█Bangkok··Hong Kong ▀▘    ▝·Mexico City▙███Kolkata·▀█·Hong Kong ▀▘    ▝▚▌▙▛▌▛
+·Nairobi▀·Jakarta   ▝       ▐▞·Bogota ▀▀·Lagos Medan··Jakarta   ▝       ▐▞██▀▀▄▄
+▛·Antananarivo▛▀█▗█·Apia  Lima·██▄·Rio de Janeiro  Dili··Alice Springs    ▀██▄▟▛
+▘▀  Melbourne··Sydney         ▗·Santiago ▝·Cape Town ▝▙▄▟▌·Sydney         ▗▛▐▌▘
+▗   ▄   Hobart· ▟·Christchurch▐▙·Bahía Blanca   ▄   Hobart· ▟·Christchurch▐▙▀
+    ▀▘         ▌▘             ▝·Punta Arenas    ▀▘         ▌▘             ▝▜▞  ▜
+  ▄   ▄▄▄·Casey Station        ▗█▌▘           ▄   ▄▄▄▗ ▄▄  ▗               ▗█▌▘
+█▀▀▀█·Davis Station        ▄▖ ▗██     ▄▄▄▄▄▟█▀▀▀█▞▀▝▘▀▀▝ ▀▀▜▙          ▄▖ ▗██
+    ▘      ·Concordia Research Station▀         ▘          ▐▛    ▗▄▟█▛██▀▀▀▀▛
+               ▐·McMurdo Station▗▗█▐▄                      ▐▛  ▗▟█▘      ▐██▗▗█▐
+               ▜▖  ▗▄▛        ▀▜███▀▀▘                     ▜▖  ▗▄▛        ▀▜███▀
+               ▝▀▄▝█▙▘          ▜▘▘                        ▝▀▖▝█▙▘          ▜▘▘
+|──────────|10000 km N↑ merc 0.0000,0.0000 Natural Earth

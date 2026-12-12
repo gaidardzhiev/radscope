@@ -1,0 +1,14 @@
+# radscope layout
+# Copyright (C) 2026 Ivan Gaydardzhiev
+# SPDX-License-Identifier: GPL-3.0-only
+
+# Nothing to do with radiation: processes of this computer. Copy it and replace source and
+# views; `radscope src cmd' turns the lines of any command into records.
+default in !radscope src cmd -n ps -k ps -r 2 -- ps -eo pcpu=,rss=,nlwp=,comm= --sort=-pcpu
+source in %{in}
+workspace processes
+layout col(row(1,2),row(3,4))
+pane 1 main in treemap -k ps -f 5 -g 7 -t "resident memory"
+pane 2 main in table -k ps -f 4,5,6 -g 7 -t "percent CPU, KiB, threads"
+pane 3 main in scatter -k ps -f 4,5 -L y -l "% CPU,KiB" -t "memory against CPU"
+pane 4 main in strip -k ps -F '@7 == "systemd"' -f 5 -w 300 -t "systemd, KiB"

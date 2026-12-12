@@ -1,0 +1,30 @@
+map
+⠉⠢⢄⡀ ⠙⠶·Vancouver⣾⣿⠿⣿⣿·Juneau    ⠘⡄    ⢱⣤⡲⡔⠁⠘⡕⠚⢣ ⠈⡇   ⢠⠃    ⡎    ⢠⠃     ⢀⠝⠣⡀      ⣀⠔⠉  ⡠Ulan Hot·⡠⠔⠉
+   ⠈⠑⢄⣰50     Whitehorse·⠠⠄⠈⢳⢄   ·Fairbanks⣲ ⡇  ⠉⠒⣇⡀  ⣼   ⢀⡜    ⢠⠃  ·Ust-Nera⡀  ⡠⠊     ⡇   ⠈⢆⢀⡠⢊⠗⡄
+   ·Spokane  ⠠⢤⣀⡀   ⠑⡢⡊      ·Dawson City⣣⡼⠤⠔⢺⠚⠉⢉⣉⣏⠉⠉70⠳⠶·Ambarchik  ⡠⠊      ⢑⢔⠊       Hailar·⣠⣈⢆⠈⠒⠤
+ ·Missoula⠉⠒⠤⡀·Fort St. John  ⠈⠪⡢⡀  ⠈⣆⣠⢊·Utqiaġvik⡇  ⢠⠃  ⢰⠱⢌⣑⠢⣰⠁   ⢀⠔⠁     ⣠·Yakutsk  ⢀Choibalsan·
+⢤   ⣰⠁·Calgary⠑⠢⢄ ⣰⠁     ⠑⢄⡀    ⠈⣳⣤⠴⠛·Prudhoe Bay ⡇ Chokurdakh·⠉⠢⢄⡔⠁ ·Batagay  ⠑Bukachacha·   ⠘⢦⡀
+⢤⢇⣀⢠⠇   ·Edmonton⡝⠚⢅⡀      ·Fort Good Hope ⢣  ⠸⡀  ⡇ ⢀⠇  ⡜   ⡜⠑⢿ ⣠⣊⠑⢄  ⢀⠔⠁  ⡎   ⢀⡠⠓⢫          ·Chita⠤
+⡎  ⡟⠑⠢⠤⣀⡀       ⡸⢠⣖ ⢈⡖⠤⣶⢱⡾   ⠈⢺⢏    ⠱⡀  ⠑⡄ ⠈⢆  ⡇  ⡇ ⢸  ⡰⠁⢀⢰⡾⡀ ⣷⠏⠉·Nizhneyansk⠤⠒⠁  ⢸⣆    Ulaanbaatar·
+⠇ ⢸⠁ ·Saskatoon⡔⠁⢧·Yellowknife⠉⣁⠑⢄⡀  ⠈⠢⡀ ⠘⡄ ⠘⡄ ⢱  ⡇ ⡎ ⢠⠃ ⢠⠓⠈⢻⡟⡏⠰ ⢀⣠·Tiksi⡠⠔⠉    ·Mirny⣄⠤⠔⠒⠛⢫⣾⢦⣄ ⠰⡇
+ ⢠·Regina⠈⠈⣄ ⣸⡼⠉⠒⠪⡾⣀ ⠴⠖  ·Kugluktuk⠢⡀  ⠘⢄ ⠈⢆⢀⣱⠤⠼⡒⠒⡗80⠤⣎⣀⡰⠁ ⡠⠃⠉⠋⢀⠔⠁⣱⢼ ⣀⠤⢻⠁       ⣺⡿⠷⠒⠹⡁ ⠉⠢⢤⣀⣀Erdenet·
+ ⡜       ⢄⣀⣄⡀⢏⢷⡀  ⠁⠸⠏⠑⠒⢤⣜⡸⠊⣽⠏⠏⠑⣏⢲⢖⠁⣀⠈⠒⢄  ⢱⡤⠊⢇ ⢇ ⡇ ⡇⢸ ⡸ ⡰⠑⢤⡎  ⡠⠒⠁  ⡠⠲⡏   ⢣  ⣀⠤⠒⠊⠉⠈    ⢱    ⢀⣠⡴⠺⠁ ⢰⠚⢣
+⢹·Brandon⡈⠒⠋ ⡸⠭⠃      ⠙⠛⢽⣯⡺⠣⠤⣰⡝⠉⣭⣲⣿⣿⡦⡀ ⢑⠶⡁⠈⠢⡀⢣⠘⡄⢱ ⡇⡎⢠⠃⡜⢀⠔⠁⢈⠶⡊ ⢀⠤⠒⢉⣀⣠⢕⢚⣀⠤⠜⢖⠉   Ust-Ilimsk· ·Bratsk⠛⢹⠉
+·Winnipeg⠸⠏⠉⠑⡗⠒⠒⠬⠽⠤⣀⣀⣀ ⡜⣯·Cambridge Bay⠧⢄⠈⠢⣀⠘⢄⢣⢱⠸⡀⣇⠇⡎⡜⡠⠃⣀⠔⠁⡠⠼⡊⠁ ⣀⣮⠕⠒⠉⠓⠦  ⠘⡄   ⣀⣀⣀⠤⠤⠤⠒⠒⢺⠊⠉⠉⠁      ⠉⠉⡇
+⢾    ⡠⣄ ⠓  ⢀⣀⣇  ⠛ ⡀  ⢀⣹⣿⢫⡿⠒⣲⠴⣷⣆⣀⣫⣷⠠⣂⣍⡕⡞⠤⢄⣉⠒⠤⣑⢄⠑⢵⣇⡇⣿⣸⡮⠊⡠⣊⠤⠒⣉⡠⠤⢳⠊⡽⡸⣏⡀⢈⣳⣦⡠·Khatanga      ⢸     Kyzyl·⢠⡇
+⢸     ⠈  ⡦⠜·Churchill⠉⠉⠻⢿⡏⣋⣺⣻⠫⡥·Resolute⠤⢄⣉⣑⡒⠵⢷⣮⡻⣵⣯⢟⣵⡾⠮⢒⣊⣉⡠⠤⢤⣴⡿⡳⠛⢩⠻⡇      ⢸ ⢀   Krasnoyarsk·      ⢿⡇
+⣼⠤⠤⠤⠤⠤⠤⠤⠤⡼⠤⠤⢼⠔⠒⠒⠚·Chesterfield Inlet⡟⣻⣷⡳⣖⠒⠒⠒⢚⣛⣛⡳⣿⢾⡷⣿⢞⣛⣛⡓⠒⠒⠒⠒⠺⠒⡟⠒⠒⠲⠒⠛⣖⣒⠒⠒⠒⠒⢺·Norilsk⠒⠒⠒⠢⡧⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠬⣧
+⢹       ·Fort Severn⣦·Naujaat·Arctic Bay⠚⣿⣉⡩⠥⡲⡾⢟⣵⡻⣟⣮⡻⢷⢖⠬⢍⣉⠑⠒⠲⠦⣧⠤⢄⣀⣀⣠⠈⣿⡍⢀⣀⣀⣸         Kemerovo·      ⣏
+⢸     ⠸⡊     ⡇ ⠠⣢⢉⡦⠃⠛⠱⣤⣚·Igloolik⠉⠉⣑⣿⡱⣷⣲⢮⣉⠧⠒⡩⠊⡠⡺⡏⡇⣿⢹⢗⢄⠑⢍⠒⠤⣉⣑⡒⢼⢅⣀   ⠈⠉⢉·Dikson⣀        ⢸Barnaul·   ⢀⡿
+⠘⡄ ⢀⣠⠤⠒⠃ ⢀⣀⣀⡠⣧⠤⠴⠖⢚⢓⣍⡉⠉⠠⣬⣽⡟⡆⢠⡷⠁⢀⣀⠤⠴⡺·Qaanaaq⣭⣤⣊⡜⡸⢰⠁⡏⡆⢇⢣⠑⡄⠉⠢⣸⣿⡷⢅⡀ ⢩⢳⠢⠤⣀⣈⢟⣻⡪⢤⢃⡖⠲⠁⠉⠉⠉Novosibirsk·    ⢰⢁⠟
+⣀⣇⣴⣮⠬⣓⠶⢲⠻⠇ ⢠⠒⠼⡚⠑⢺⠈⠃⢻⢣⠔⠤⡹⠋⣀⣼⣿⠓⠉⠁   ⣱⠤⠒⠁ ⡠⠕⡅⢈⠔⠁⣝⢧⠃⡸ ⡇⢇⠘⡄⢣⠈⠢⡀⢼⠿⢄ ⠈⠒⢼⣸   ⠈⠛⡞⠫⡿⣛⠚⢍⢆        ⡇   ⠈⠉⡒Semey·⣀
+ ⢸⠈⠉⠉ ⢦ ·Kuujjuarapik⡲⢿⡓⢉⣸⠟⠣⡀  ⣀⠤⢊⡜ ⢀⠤⠊  ⡸⠣⢄⡎⢨⡿⡲⡇ ⡇⢸ ⢱⢀⣱⡤⠚⢇  ⠑⠤⡀⠈⢮⢳⠤⣀  ⠙⣱⡫⠕⠉⠲⠯⢄⣀    ·Surgut ⢫⠔⠒⠉  ⡇
+⡀⠈⡆     ⢤⡀    ⢸⣄⡯⠔⡟·Iqaluit⢀⣣⠒⠉⣠·Upernavik⢀⠎⠈⣹⠞⢴⠥⠤⡧⠬⣦⣾⣯⡝⠵⡀ ⠑⡄  ⠈⠢⡀⢳⡳⣀⣉⣲⣼⣃ ·Vorkuta⠢⠤⣀⡇Ekibastuz· ⢰⠁
+⠹ ⢹⠛⠆ ⢀ ⢀⣁⠤⠔⠲·Kuujjuaq⠓⠓⣛⠔⠊⠁ ⡧⣴⣷⡥⠊⠁  ⢀⠔⠁ ⢠⠃ ⢮⡇ ⡸  ⡇ ⢿·Longyearbyen⠑⢧⠶⢊⠔⢡⠛⠑⠢⣀        ⡜⠈⠉Qaraghandy·
+ ⡇⢠⣇⡠⢔⠛⠩⠏    ⠉⠛⢒⡳⡂⠁ ⢀⠤⠒⠉   ·Sisimiut⡰⠁  ⡠⠃ ⢈⠟  ⡇  ⡇ ⢸ ⠙⠱⡀ ⠘⢄  ⠈⢆    ⡱⣥⡸⡽⠂   ⠉⠒⠤⡀   ⡜ Nur-Sultan·⣸
+⣳⢟⡭⡸⡐⠓⠁·Labrador City    ⢠⣞⢓⠝⠁  ⠘⢄⡠⠊   ⡜⢤⣦⠰⡿⠃ ⢰⠁  ⡇ ⠈⡆  ⢧   ⢣   ⠑⢄⡠⠊⢀⢅⢸⠢⡀      ⠈⠑⢤⣎      ⢸     ⢙⠇⠉⠑⠒
+⡸ ⡈⠪⡳⡄   ⠙⠃ ⢀·Nain⠘⡄    ·Nuuk   ⢀⠜⠑⠢⢄ ⣜⣠⠙⢧⢻⠁  ⡸   ⡇  ⢇  ⠈⡆  ⢀⣣⡀⣠⠔⣊⣣⣀⡉⠾⡚ Nizhny Tagil··Yekaterinburg
+ ⢠⠽⠤⠃⢿⡄  ⣄⣠⣤⠓⡇     ⠘⢄ ⢀⣴⡉     ⢀⢔⠁  ⢀⢀⠟⠛⠿⣷⣏⠇  ⢠⠃  Hammerfest·⠿⡟⣿⡉·Murmansk  ⠉⠢⡀ ⡠⠃ ·Perm⠒⠬⣚⢇ ⡀⢀⠎
+⣿·Charlottetown     ⡠⠕⢅⢧·Narsarsuaq⢉⠏⠑⠒⠉ ⡜⠑⠒⠤⢼⢍⣀⣀⣀⣇⣀⣀⡠⡧⠤⠒⣹·Tromsø⢖⢮⠉⣁⡱·Archangel      ·Ufa⠙⠫⣇⡎
+⠘⢵·Sydney⠬⣦⠶⠊     ⡠⠊   ⠹⣦⡠⠒⢁⠜     ⢠⠃  ⣀ ⡜    ⡇    ⡇-180 ⠼⣿⠯⢣20·Rovaniemi40 ⢀⠔⠁ ·Kirov     ⡰·Aqtobe
+|──────────|1000 km N↑ local 90.0000,0.0000 Natural Earth

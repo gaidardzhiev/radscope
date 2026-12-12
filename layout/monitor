@@ -1,0 +1,17 @@
+# radscope layout
+# Copyright (C) 2026 Ivan Gaydardzhiev
+# SPDX-License-Identifier: GPL-3.0-only
+
+# One station. Give the socket, archive or file with -D in=...; the default is simulated.
+default in !radscope src fake -S 1 -T 21600 -k 153.8 -s 14400:2.5:900 -g 18000:120
+source in %{in}
+source stat @in radscope stat -w 60
+source events @in sh -c 'radscope detect -A | radscope alert'
+workspace monitor
+layout col(3:row(2:1,1:col(2,3)),2:row(2:4,1:5),1:6)
+pane 1 main in strip -p 60 -w 21600 -t "rate, 60 s bins, 95 % interval and baseline"
+pane 2 main in num -t "rate, last 60 s"
+pane 3 main stat table -k stat -f cpm,lo,hi,n -g verdict -t "newest result of each verdict"
+pane 4 main in bar -p 300 -w 21600 -r 3e8 -l ",pulses per 300 s" -t "counts"
+pane 5 main events log -t "alerts"
+pane 6 main in health

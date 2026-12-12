@@ -1,0 +1,22 @@
+# radscope layout
+# Copyright (C) 2026 Ivan Gaydardzhiev
+# SPDX-License-Identifier: GPL-3.0-only
+
+# Two streams side by side. Group b follows a with an offset of `shift' seconds, so one
+# cursor, selection and replay control serve both, also for two periods of one archive:
+# -D in=archive -D in2=archive -D shift=86400
+default in !radscope src fake -S 1 -T 14400 -b 30
+default in2 !radscope src fake -S 2 -T 14400 -b 30 -s 7200:1.5 -n other -t 1700086400
+default shift 86400
+source a %{in}
+source b %{in2}
+group a
+group b follow a %{shift}
+workspace compare
+layout col(2:row(1,2),row(3,4),row(5,6))
+pane 1 a a strip -p 300 -w 0 -y 0:80 -b 3600
+pane 2 b b strip -p 300 -w 0 -y 0:80 -b 3600
+pane 3 a a hist -p 60 -x 0:80
+pane 4 b b hist -p 60 -x 0:80
+pane 5 a a num -w 3600
+pane 6 b b num -w 3600

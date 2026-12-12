@@ -1,0 +1,65 @@
+radscope
+Copyright (C) 2026 Ivan Gaydardzhiev
+
+radscope is free software under the GNU General Public License, version 3 only
+(GPL-3.0-only); the licence text is in COPYING. Files of radscope carry a header that
+says so. The files and works listed below are not radscope's own, or not only, and keep
+the licence of their origin. Nothing here relicenses them.
+
+
+firmware/pulselog.patch
+-----------------------
+
+A patch against Rad Pro, https://github.com/Gissio/radpro, tag 3.2, commit
+6aada779c235f75c181651506a5ec5ef2dedb467. Its context lines and removed lines are part
+of Rad Pro and are distributed under Rad Pro's licence, reproduced here from the file
+LICENSE of that commit:
+
+MIT License
+
+Copyright (c) 2022-2026 Gissio
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The licence of the lines the patch adds has not been decided; see doc/open.md. The patch
+has no header. firmware/build.sh and firmware/host.c are radscope's own and compile
+against a Rad Pro tree, which is not included.
+
+
+share/world.rmap, share/world.sha256
+------------------------------------
+
+world.rmap is built by share/make.sh from Natural Earth, 1:50m vector data, version
+5.2.0-pre, https://github.com/nvkelso/natural-earth-vector, directory geojson. world.sha256
+holds the checksums of the six GeoJSON files used. Natural Earth states: "All versions of
+Natural Earth raster + vector map data found on this website are in the public domain"
+(http://www.naturalearthdata.com/about/terms-of-use/). The map file records source,
+licence and attribution itself. Made with Natural Earth.
+
+
+Not included
+------------
+
+contrib/map.html can show map tiles of OpenStreetMap, loaded from tile.openstreetmap.org
+only when the person viewing it switches them on, with the attribution
+"(c) OpenStreetMap contributors". No tile is part of radscope.
+
+Worked examples of MARLAP (EPA 402-B-04-001C, chapter 20) serve as expected values in the
+tests; doc/stats.md cites them. No text of MARLAP is included. No code of SAVORS was used
+(doc/savors.md).

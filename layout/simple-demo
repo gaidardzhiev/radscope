@@ -1,0 +1,10 @@
+# radscope layout
+# Copyright (C) 2026 Ivan Gaydardzhiev
+# SPDX-License-Identifier: GPL-3.0-only
+
+# Steps through every state of `simple' with simulated data, a minute in each second:
+# learning, usual, higher, much higher, usual, lower, no reading, usual.
+default in !exec radscope src fake -S 4 -b 60 -r 60 -T 0 -s 1200:4:600 -s 1800:25:600 -s 3000:0.05:600 -g 3600:780
+default learn 600
+default stale 3
+load simple

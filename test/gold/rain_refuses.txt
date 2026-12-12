@@ -1,0 +1,24 @@
+rain pulse                                                             SIMULATED
+
+
+
+
+
+
+
+
+
+
+            This stream has cumulative counts only: how many pulses
+           occurred between two readings, not when. Individual pulses
+           cannot be shown. Use strip, hist or heat, or a source with
+                               pulse timestamps.
+
+
+
+
+
+
+
+
+

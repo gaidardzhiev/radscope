@@ -1,0 +1,24 @@
+# radscope layout
+# Copyright (C) 2026 Ivan Gaydardzhiev
+# SPDX-License-Identifier: GPL-3.0-only
+
+# A drive. `in' has counts and fixes, e.g. radscope merge of a counter and a receiver.
+# A background measured beforehand belongs into `cells': -D cells="radscope cells -b 30000:60000"
+default in !radscope src fake -S 3 -T 2400 -b 30 -k 153.8 -w '59.3000,18.0000;59.3000,18.0400;59.3060,18.0400;59.3060,18.0000;59.3000,18.0000:4' -z 59.3000,18.0200,1500,60 -x 900:40 -e 2
+default cells radscope cells -b 30000:60000 -i 10 -A
+default map world.rmap
+source in %{in}
+source cells @in %{cells}
+workspace map
+layout row(3:1,2:col(2,3,4))
+pane 1 main cells map -o map=%{dir}/share/%{map} -t "cells by verdict"
+pane 2 main in strip -p 30 -w 0 -b 0 -t "rate, 30 s bins"
+pane 3 main in strip -k fix -f alt -w 0 -t "altitude" -l ,m
+pane 4 main cells table -k unloc -f n,us -g reason -t "counts without a cell"
+workspace layers
+layout col(row(1,2),row(3,4))
+pane 1 main cells grid -o layer=rate -t "rate"
+pane 2 main cells grid -o layer=time -t "observation time"
+pane 3 main cells grid -o layer=unc -t "relative width of the interval"
+pane 4 main cells grid -o layer=dose -o track=0 -t "dose rate, an estimate"
+workspace map

@@ -1,0 +1,456 @@
+diff --git a/docs/comm.md b/docs/comm.md
+index 39cd823..ee886c1 100644
+--- a/docs/comm.md
++++ b/docs/comm.md
+@@ -317,6 +317,26 @@ A previous client that closed the port before reading its response may leave tha
+   OK 9155facb75c00e331cf7fd625102f37a
+   ```
+ 
++### Get Pulse Log (experimental)
++
++Only in firmware built with `PULSE_LOG`. Other firmware answers `ERROR`.
++
++* **Request**: `GET pulseLog\r\n`
++* **Response**: `OK [frequency],[now],[handed],[dropped][;[tick][,[lost]]]...\r\n`
++* **Description**: Removes the oldest recorded pulses, at most 128, from a ring of 512 and returns their timer capture values.
++  * `[frequency]`: Ticks per second, `1000000`.
++  * `[now]`: Timer value when the response was started, modulo 2^32.
++  * `[handed]`: Number of ticks and losses in all responses up to and including this one, modulo 2^32. If it does not match what the host received, a response was lost.
++  * `[dropped]`: Total number of pulses without a recorded time, modulo 2^32.
++  * `[tick]`: Timer value at the pulse, modulo 2^32.
++  * `[lost]`: Number of pulses without a recorded time between the previous tick and this one. Absent if zero.
++* **Example**:
++
++  ```text
++  GET pulseLog
++  OK 1000000,73120455,1207,0;72644012;72910277;73018554
++  ```
++
+ ### Start Bootloader (Supported Devices)
+ 
+ * **Request**: `START bootloader\r\n`
+diff --git a/platform.io/platformio.ini b/platform.io/platformio.ini
+index 222ee98..a8795a2 100644
+--- a/platform.io/platformio.ini
++++ b/platform.io/platformio.ini
+@@ -3285,6 +3285,12 @@ build_flags =
+     -DFONT_LARGE='"fonts/font_large_color_84.h"'
+     -DFONT_SYMBOLS='"fonts/font_symbols_color.h"'
+ 
++[env:fnirsi-gc03-en-pulselog]
++extends = env:fnirsi-gc03-en
++build_flags =
++    ${env:fnirsi-gc03-en.build_flags}
++    -DPULSE_LOG
++
+ [env:fnirsi-gc03-es]
+ extends = fnirsi-gc03
+ build_flags =
+diff --git a/platform.io/src/measurements/pulselog.c b/platform.io/src/measurements/pulselog.c
+new file mode 100644
+index 0000000..b2e92d1
+--- /dev/null
++++ b/platform.io/src/measurements/pulselog.c
+@@ -0,0 +1,81 @@
++#if defined(PULSE_LOG)
++
++#include "../measurements/pulselog.h"
++
++static struct
++{
++    volatile uint32_t head;
++    volatile uint32_t tail;
++    uint32_t ticks[PULSELOG_SIZE];
++    uint16_t losses[PULSELOG_SIZE];
++
++    uint32_t pendingLossNum;
++    volatile uint32_t droppedNum;
++
++    uint32_t handedNum;
++    uint32_t remainingNum;
++} pulseLog;
++
++void addPulseLogLoss(uint32_t lostNum)
++{
++    pulseLog.droppedNum += lostNum;
++    pulseLog.pendingLossNum += lostNum;
++}
++
++void addPulseLogTick(uint32_t tick, uint32_t lostNum)
++{
++    if (lostNum)
++        addPulseLogLoss(lostNum);
++
++    uint32_t head = pulseLog.head;
++    if ((head - pulseLog.tail) >= PULSELOG_SIZE)
++    {
++        addPulseLogLoss(1);
++
++        return;
++    }
++
++    uint32_t losses = pulseLog.pendingLossNum;
++    if (losses > UINT16_MAX)
++        losses = UINT16_MAX;
++    pulseLog.pendingLossNum -= losses;
++
++    pulseLog.ticks[head % PULSELOG_SIZE] = tick;
++    pulseLog.losses[head % PULSELOG_SIZE] = losses;
++    pulseLog.head = head + 1;
++}
++
++void startPulseLogRead(PulseLogStatus *status)
++{
++    uint32_t tail = pulseLog.tail + pulseLog.remainingNum;
++    pulseLog.tail = tail;
++
++    uint32_t num = pulseLog.head - tail;
++    if (num > PULSELOG_MAX_TICKS_PER_RESPONSE)
++        num = PULSELOG_MAX_TICKS_PER_RESPONSE;
++
++    for (uint32_t i = 0; i < num; i++)
++        pulseLog.handedNum += 1 + pulseLog.losses[(tail + i) % PULSELOG_SIZE];
++
++    pulseLog.remainingNum = num;
++
++    status->handedNum = pulseLog.handedNum;
++    status->droppedNum = pulseLog.droppedNum;
++}
++
++bool readPulseLog(uint32_t *tick, uint32_t *lostNum)
++{
++    if (!pulseLog.remainingNum)
++        return false;
++
++    uint32_t tail = pulseLog.tail;
++    *tick = pulseLog.ticks[tail % PULSELOG_SIZE];
++    *lostNum = pulseLog.losses[tail % PULSELOG_SIZE];
++
++    pulseLog.remainingNum--;
++    pulseLog.tail = tail + 1;
++
++    return true;
++}
++
++#endif
+diff --git a/platform.io/src/measurements/pulselog.h b/platform.io/src/measurements/pulselog.h
+new file mode 100644
+index 0000000..11d1053
+--- /dev/null
++++ b/platform.io/src/measurements/pulselog.h
+@@ -0,0 +1,26 @@
++#if !defined(PULSELOG_H)
++#define PULSELOG_H
++
++#include <stdbool.h>
++#include <stdint.h>
++
++#define PULSELOG_FREQUENCY 1000000
++#define PULSELOG_SIZE 512
++#define PULSELOG_MAX_TICKS_PER_RESPONSE 128
++#define PULSELOG_MAX_TICKS_PER_TX 3
++
++typedef struct
++{
++    uint32_t handedNum;
++    uint32_t droppedNum;
++} PulseLogStatus;
++
++void addPulseLogTick(uint32_t tick, uint32_t lostNum);
++void addPulseLogLoss(uint32_t lostNum);
++
++void startPulseLogRead(PulseLogStatus *status);
++bool readPulseLog(uint32_t *tick, uint32_t *lostNum);
++
++uint32_t getPulseLogTime(void);
++
++#endif
+diff --git a/platform.io/src/peripherals/comm.c b/platform.io/src/peripherals/comm.c
+index 0463c3d..2a7ecd1 100644
+--- a/platform.io/src/peripherals/comm.c
++++ b/platform.io/src/peripherals/comm.c
+@@ -13,6 +13,9 @@
+ #include "../measurements/magneticfield.h"
+ #include "../measurements/instantaneous.h"
+ #include "../measurements/measurements.h"
++#if defined(PULSE_LOG)
++#include "../measurements/pulselog.h"
++#endif
+ #include "../peripherals/display.h"
+ #include "../peripherals/comm.h"
+ #include "../peripherals/rtc.h"
+@@ -46,6 +49,10 @@ NOINLINE void clearComm(bool open)
+ 
+         comm.transmitState = TRANSMIT_RESPONSE;
+     }
++#if defined(PULSE_LOG)
++    if (comm.transmitState == TRANSMIT_PULSELOG)
++        comm.transmitState = TRANSMIT_RESPONSE;
++#endif
+ 
+     comm.state = COMM_RX;
+ 
+@@ -170,6 +177,9 @@ typedef enum
+ #endif
+     PROPERTY_DATALOG,
+     PROPERTY_RANDOM_DATA,
++#if defined(PULSE_LOG)
++    PROPERTY_PULSE_LOG,
++#endif
+ 
+     PROPERTY_NUM,
+ } Property;
+@@ -198,6 +208,9 @@ static const char *const commPropertyNames[] = {
+ #endif
+     "datalog",
+     "randomData",
++#if defined(PULSE_LOG)
++    "pulseLog",
++#endif
+ };
+ 
+ _Static_assert(ARRAY_SIZE(commPropertyNames) == PROPERTY_NUM,
+@@ -262,6 +275,23 @@ static void pushCommFloat(float value, uint32_t fractionalDecimals)
+     strcatFloat(comm.buffer, value, fractionalDecimals);
+ }
+ 
++#if defined(PULSE_LOG)
++static void getCommPulseLog(void)
++{
++    PulseLogStatus status;
++    startPulseLogRead(&status);
++
++    pushCommUInt32(PULSELOG_FREQUENCY);
++    strcatChar(comm.buffer, ',');
++    strcatUInt32(comm.buffer, getPulseLogTime(), 0);
++    strcatChar(comm.buffer, ',');
++    strcatUInt32(comm.buffer, status.handedNum, 0);
++    strcatChar(comm.buffer, ',');
++    strcatUInt32(comm.buffer, status.droppedNum, 0);
++    comm.transmitState = TRANSMIT_PULSELOG;
++}
++#endif
++
+ static void processCommGet(const char *s)
+ {
+     Property property = parseCommProperty(&s);
+@@ -373,6 +403,13 @@ static void processCommGet(const char *s)
+ 
+         break;
+ 
++#if defined(PULSE_LOG)
++    case PROPERTY_PULSE_LOG:
++        getCommPulseLog();
++
++        break;
++#endif
++
+     default:
+         break;
+     }
+@@ -578,6 +615,33 @@ static void transmitCommDatalog(void)
+     transmitComm();
+ }
+ 
++#if defined(PULSE_LOG)
++static void transmitCommPulseLog(void)
++{
++    for (uint32_t i = 0; i < PULSELOG_MAX_TICKS_PER_TX; i++)
++    {
++        uint32_t tick;
++        uint32_t lostNum;
++        if (!readPulseLog(&tick, &lostNum))
++        {
++            endCommResponse();
++
++            break;
++        }
++
++        strcatChar(comm.buffer, ';');
++        strcatUInt32(comm.buffer, tick, 0);
++        if (lostNum)
++        {
++            strcatChar(comm.buffer, ',');
++            strcatUInt32(comm.buffer, lostNum, 0);
++        }
++    }
++
++    transmitComm();
++}
++#endif
++
+ static void processCommTransmitReady(void)
+ {
+     switch (comm.transmitState)
+@@ -611,6 +675,13 @@ static void processCommTransmitReady(void)
+ 
+         break;
+ 
++#if defined(PULSE_LOG)
++    case TRANSMIT_PULSELOG:
++        transmitCommPulseLog();
++
++        break;
++#endif
++
+     default:
+         comm.state = COMM_RX;
+ 
+diff --git a/platform.io/src/peripherals/comm.h b/platform.io/src/peripherals/comm.h
+index dd92610..3551080 100644
+--- a/platform.io/src/peripherals/comm.h
++++ b/platform.io/src/peripherals/comm.h
+@@ -35,6 +35,9 @@ typedef enum
+     TRANSMIT_DATALOG = 3,
+     TRANSMIT_RAW = 4,
+     TRANSMIT_ERROR = 5,
++#if defined(PULSE_LOG)
++    TRANSMIT_PULSELOG = 6,
++#endif
+ } TransmitState;
+ 
+ typedef struct
+diff --git a/platform.io/src/stm32/gc03.h b/platform.io/src/stm32/gc03.h
+index e4617dd..e30e10d 100644
+--- a/platform.io/src/stm32/gc03.h
++++ b/platform.io/src/stm32/gc03.h
+@@ -45,6 +45,10 @@
+ #define TUBE_DET_IRQ_HANDLER EXTI3_IRQHandler
+ #define TUBE_DET_TIMER TIM3
+ #define TUBE_DET_FREQUENCY APB1TIM_FREQUENCY
++#define TUBE_CAPTURE_TIMER TIM2
++#define TUBE_CAPTURE_IRQ TIM2_IRQn
++#define TUBE_CAPTURE_IRQ_HANDLER TIM2_IRQHandler
++#define TUBE_CAPTURE_FREQUENCY APB1TIM_FREQUENCY
+ 
+ #define ELECTRIC_FIELD_PORT GPIOC
+ #define ELECTRIC_FIELD_PIN 2
+diff --git a/platform.io/src/stm32/stm32_tube.c b/platform.io/src/stm32/stm32_tube.c
+index bc0d8a0..efcf68f 100644
+--- a/platform.io/src/stm32/stm32_tube.c
++++ b/platform.io/src/stm32/stm32_tube.c
+@@ -9,6 +9,9 @@
+ 
+ #if defined(STM32)
+ 
++#if defined(PULSE_LOG)
++#include "../measurements/pulselog.h"
++#endif
+ #include "../peripherals/tube.h"
+ #include "../system/events.h"
+ #include "../system/settings.h"
+@@ -31,6 +34,92 @@ static struct
+     uint16_t previousTimerCount;
+ } tubeHardware;
+ 
++#if defined(PULSE_LOG)
++
++#if !defined(TUBE_CAPTURE_TIMER)
++#error "PULSE_LOG needs a timer with channel 4 on the tube detection pin"
++#endif
++
++static volatile uint32_t tubeCaptureOverflowNum;
++
++void TUBE_CAPTURE_IRQ_HANDLER(void);
++
++static void initTubeCapture(void)
++{
++    rcc_enable_tim(TUBE_CAPTURE_TIMER);
++
++    tim_set_prescaler_factor(TUBE_CAPTURE_TIMER, TUBE_CAPTURE_FREQUENCY / PULSELOG_FREQUENCY);
++    tim_setup_freerunning(TUBE_CAPTURE_TIMER);
++
++    modify_bits(TUBE_CAPTURE_TIMER->CCMR2,
++                TIM_CCMR2_CC4S_Msk | TIM_CCMR2_IC4PSC_Msk | TIM_CCMR2_IC4F_Msk,
++                TIM_CCMR2_CC4S_0);
++    set_bits(TUBE_CAPTURE_TIMER->CCER, TIM_CCER_CC4P | TIM_CCER_CC4E);
++
++    TUBE_CAPTURE_TIMER->SR = 0;
++    set_bits(TUBE_CAPTURE_TIMER->DIER, TIM_DIER_UIE);
++
++    nvic_set_priority(TUBE_CAPTURE_IRQ, 0x00);
++    NVIC_EnableIRQ(TUBE_CAPTURE_IRQ);
++
++    tim_enable(TUBE_CAPTURE_TIMER);
++}
++
++static uint32_t readTubeCaptureTime(void)
++{
++    uint32_t overflow;
++    uint32_t count;
++
++    do
++    {
++        overflow = TUBE_CAPTURE_TIMER->SR & TIM_SR_UIF;
++        count = TUBE_CAPTURE_TIMER->CNT;
++    } while ((TUBE_CAPTURE_TIMER->SR & TIM_SR_UIF) != overflow);
++
++    return ((tubeCaptureOverflowNum + (overflow ? 1 : 0)) << 16) | count;
++}
++
++uint32_t getPulseLogTime(void)
++{
++    __disable_irq();
++    uint32_t time = readTubeCaptureTime();
++    __enable_irq();
++
++    return time;
++}
++
++void TUBE_CAPTURE_IRQ_HANDLER(void)
++{
++    if (TUBE_CAPTURE_TIMER->SR & TIM_SR_UIF)
++    {
++        TUBE_CAPTURE_TIMER->SR = ~TIM_SR_UIF;
++        tubeCaptureOverflowNum++;
++    }
++}
++
++static void onTubeCapture(void)
++{
++    uint32_t status = TUBE_CAPTURE_TIMER->SR;
++    uint32_t lostNum = (status & TIM_SR_CC4OF) ? 1 : 0;
++
++    if (lostNum)
++        TUBE_CAPTURE_TIMER->SR = ~TIM_SR_CC4OF;
++
++    if (!(status & TIM_SR_CC4IF))
++    {
++        addPulseLogLoss(1);
++
++        return;
++    }
++
++    uint32_t capture = TUBE_CAPTURE_TIMER->CCR4;
++    uint32_t time = readTubeCaptureTime();
++
++    addPulseLogTick(time - (uint16_t)(time - capture), lostNum);
++}
++
++#endif
++
+ void initTubeHardware(void)
+ {
+     // RCC
+@@ -70,6 +159,10 @@ void initTubeHardware(void)
+     tim_setup_freerunning(TUBE_DET_TIMER);
+     tim_enable(TUBE_DET_TIMER);
+ 
++#if defined(PULSE_LOG)
++    initTubeCapture();
++#endif
++
+     // EXTI
+     exti_setup(TUBE_DET_PORT, TUBE_DET_PIN, false, true);
+     exti_enable_interrupt(TUBE_DET_PIN);
+@@ -127,6 +220,10 @@ void TUBE_DET_IRQ_HANDLER(void)
+     }
+ 
+     tubeHardware.previousTimerCount = timerCount;
++
++#if defined(PULSE_LOG)
++    onTubeCapture();
++#endif
+ }
+ 
+ bool readTubeDet(void)

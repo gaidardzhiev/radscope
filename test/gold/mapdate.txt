@@ -1,0 +1,20 @@
+map                                                                              SIMULATED
+. insufficient 21 o background 0 E elevated 5 C confirmed 15
+
+
+                                                                    ..
+                                                                     ''*Apia
+  .                                                                       *Pago Pago
+  ::. .:
+  ' .' :
+    :::'                                  ..''
+       '                               .''''C@
+       *Port Vila                   .:''.
+                                      ''*Suva
+         ''                           ..
+           '
+
+  ''.
+..  ' .                                                    '*Nuku'alofa
+'*Noum?a
+|--------------|500 km N^ equi -17.0001,179.9993 Natural Earth

@@ -1,0 +1,18 @@
+# radscope layout
+# Copyright (C) 2026 Ivan Gaydardzhiev
+# SPDX-License-Identifier: GPL-3.0-only
+
+# One scale and one sentence for people without training, see doc/ui.md. q leaves.
+# -D in=... the counter or an archive, -D contact=... whom to tell. The default is simulated.
+# low, high and much are multiples of the usual level, learn and stale seconds.
+default in !radscope src fake -S 1 -T 7200 -t $(($(date +%s) - 7200)); exec radscope src fake -S 2 -T 0 -r 1
+default contact the person who runs this
+default low 0.5
+default high 2
+default much 10
+default learn 3600
+default stale 30
+set plain on
+source in %{in}
+layout 1
+pane 1 main in simple -b %{learn} -o low=%{low} -o high=%{high} -o much=%{much} -o stale=%{stale} -o "contact=%{contact}"

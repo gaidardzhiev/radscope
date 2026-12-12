@@ -1,0 +1,8 @@
+log                                                                                        SIMULATED
+ 11-14 22:13:20  fake   session id=0000000000000005 mode=sim driver=fake dev=- period_us=1000000
+ 11-14 23:46:41  fake   gap     t0=23:36:40 t1=23:46:41 reason=disconnect
+
+
+
+
+

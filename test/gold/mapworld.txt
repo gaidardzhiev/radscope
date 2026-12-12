@@ -1,0 +1,34 @@
+map
+
+
+
+                           ⢀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⡠⣤⣄⣀⣀⡀
+                 ⣀⣤⣤⣤⣦⣰⣶⣶⣾⣿⣿⣿⣿⣿⡿⠶·Qaanaaq⠁    ⠈⠉⣽⡿⠉⠉      ⠲⢶⡾⠷⠿⠓⠒⠁  ⠈⠙⠛⠉⢙⣋⣩⣤⡀ ⠒⢉⡀ ⠝⣛⣿⣶⡶⢦⣀⣀      ⣀⣀⣀⣀⣀⢀
+⡤   ⣀⣀⡤⠤⠤·Prudhoe Bay⠛⣟⣷⣿⣿⣿⣽·Arctic Bay⣤      ⢴⢿⡟⠉  ⠤ Tromsø·⣠⣤⣤⣄·Murmansk⣀⣤⡲⣶⣶·Dikson⠉⠓⠋Tiksi·⠤·Nizhneyansk⣀⣠
+⠚⠿⢖⡲·Nome·Fairbanks⣊⢯⣹⠏⢉⣉⡹⢥⡿·Naujaat⠂ ⠸·Nuuk⠒⠉⠉⠱·Reykjavík⣼⣿⡩·Luleå·Archangel⠋⠈⠁  ⠉⠁    ⣀Batagay·      Anadyr·
+  Kodiak··Anchorage⠉⠩⢖⡲⣿⢠⣔·Churchill⣄  ⠈⠉⠛⠁        Stockholm·⣺⣿⣟⠛⠉·Moscow    ·Surgut ⢀·Bratsk⠉⠉ ⢀⡠⠔⠒⠒·Magadan
+⠠⠴⠆⠒⠋·Cold Bay⠻⢳⣦·Vancouver⢀⡉⠙⠾·Kuujjuarapik   Dublin··London⢉⡮⠥·Kyiv⣘·Samara⠋⠛⠤·Barnaul⣋·Chita ⠙⢫·Okha⠞⠉⠈⠁⠐⠂⠤
+               Minneapolis·⡛⣿⣷·Toronto⠛         Bilbao··Paris⣫·Bucharest⣤Yining·⠟·Ürümqi⢀⡤⠝⠓ ·Changchun
+              Washington,  D.C.··New York     ⠤Madrid·⣰⣞⣂⣸·Rome·Istanbul⠭⣉⢦⣽·Tashkent⣀ ⠉⠁ ·Beijing⠏
+                  ·Los Angeles⡔⠋   ·Hamilton     ⠐  ·Casablanca⢅·Cairo⡀Kabul·⢸⠭Chengdu·⢀⣀⢀⣐⢷·Shanghai
+               Monterrey·⡏⠁⠉ ⢘·Miami      Laayoune·⡽⢿⠤⡀  ⠠⢇Luxor·⣟⣅ ⠈·Riyadh⣾⠁·New Delhi ⢉⢉⣼·Taipei
+      ⠙⠦    Guadalajara··Mexico City⡀   Nouakchott··Atar⡤·Agadez⠯⡍·Jeddah⠁ Kolkata·Yulin··Hong Kong
+                        Maracaibo··Caracas     ⠈⠁·Dakar⡯⡗·Kano⢃ ⣸⣤⠟⢳⣧Bengaluru·⡜   ⡎⠉·Bangkok⣄     ⠂
+                           Cali··Bogota⡀      Abidjan·⡿⠿·Lagos⡱⢏⣻⣳·Addis Ababa⠙·Kandy·Medan⡤⠿·Davao        ⠂
+      ⠈          Santa Cruz·  ·Guayaquil·Belém          Bumba· ⢠⣿⣮·Nairobi     Padang··Singapore⣤·Jayapura
+            ⢀    Cruzeiro do Sul·⡉⠁Caxias·⡀·Fortaleza     ⢙·Kinshasa   ·Victoria      ⠓·Jakarta⠼Honiara·⡀
+  ·Apia   ⢀                    ·Lima⢤⡀  ·Brasília         ⢠·Huambo⠊·Nacala            Kupang·⡤·Darwin⠙⠁⠐⠋⢨⡀
+ ·Nuku'alofa              Campo Grande··Goiânia           ⠘⡍Beira·⠋⠁⡣·Antananarivo    Broome·⠁⡁  Port Vila·  ⠛
+                               São Paulo··Rio de Janeiro   ⠱⣀⡧⠒·Johannesburg     Geraldton·⣀   ·Alice Springs
+                                ⢠·Santiago                  ·Cape Town                    ·Perth⣽⣏  ⢀·Sydney⡀
+                      Concepción·⡇ ·Bahía Blanca                                          Portland·⣖Auckland·⠖
+⠈⠁                     Coihaique·⠗·Comodoro Rivadavia             ⠤         ⡀                  Christchurch·
+                     El Calafate··Punta Arenas                              ⠉⠤                         ⢀ ⠘
+                                  ⠁  ⡀⡀  ⡀
+                                 ⢀⣤⣾⡟⠛⠁                          ⡀  ⣀⣠⡤⠤⡤⣀⣀⣀⡀  ⣀⣀⣄⠤⠤⠤⠴⠶⠤⠤⢤⡤⣤⠤⠤⡠⠤⠤⠤⠤⣀⣀⡀⡀ ⠠⡀
+            ⢀⣀⣀⣀⣄⣀⣀⣀⣀⣀⣠⡤⣴⠴⠤⠤⠤⣀⡤⣼⡿⠿⠯⣸⡷           ⣠⣠⣤⠖⠒⠒⠒⠓⠊⠉⠚⠙⠛⠊⠚⠓⠉⠉⠉⠉       ⠬⠛⠋⠉                      ⠉⠈⠉⢚⣭⠶⠆
+    ⢠⣤⡔⣶⣾⣿⠋⠉⠁          ⠈⠁    ⠲⠶⠿⣛⣭⣿⣉⣤ ⣠⣤⣒⣶⣀⣠⣶⣮⡭⠭⠉⠁                                                     ⣠⡽⠶⠖
+⠒⠚⠛⠻⠾⠿⠾⠏⠁                         ⠈⠉⠉⠉⠉⠉⠉⠉                                                              ⠉⠉⠉⠉⠒⠒
+
+
+|─────────────|5000 km N↑ equi 0.0000,0.0000 Natural Earth

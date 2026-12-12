@@ -1,0 +1,18 @@
+# Copyright (C) 2026 Ivan Gaydardzhiev
+# SPDX-License-Identifier: GPL-3.0-only
+
+# Sliding pooled rate with exact interval, after every `step`-th increment.
+var win = 60;
+var conf = 0.95;
+var step = 10;
+var i = 0;
+var n = 0;
+var us = 0;
+
+key == "dpc" && $us > 0 {
+	n = ssum(0, $n, win);
+	us = ssum(1, $us, win);
+	i += 1;
+	if (i % step == 0)
+		emit("rate", n, us, fmt("%.2f", n * 6e7 / us), fmt("%.2f", plo(n, conf) * 6e7 / us), fmt("%.2f", phi(n, conf) * 6e7 / us));
+}

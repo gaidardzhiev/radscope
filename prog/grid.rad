@@ -1,0 +1,71 @@
+# Copyright (C) 2026 Ivan Gaydardzhiev
+# SPDX-License-Identifier: GPL-3.0-only
+
+# Bin counts into map cells, the rule of `radscope cells` without its GPS quality
+# checks: an increment belongs to the cell of the position at the middle of its
+# interval, interpolated between the fixes before and after. Expects the fix with
+# the same time before the increment.
+var size = 50;
+var la0 = 0;
+var lo0 = 0;
+var t0 = 0;
+var la1 = 0;
+var lo1 = 0;
+var t1 = 0;
+var lost = 0;
+var used = 0;
+arr row[4096];
+arr col[4096];
+arr n[4096];
+arr us[4096];
+
+fn slot(r, c) {
+	var h = (r * 7919 + c * 104729) % 4096;
+	var k = 0;
+	if (h < 0)
+		h += 4096;
+	while (us[h] > 0 && (row[h] != r || col[h] != c)) {
+		h = (h + 1) % 4096;
+		k += 1;
+		if (k == 4096)
+			return -1;
+	}
+	return h;
+}
+
+key == "fix" && !isnan($lat) {
+	la0 = la1;
+	lo0 = lo1;
+	t0 = t1;
+	la1 = $lat;
+	lo1 = $lon;
+	t1 = time;
+}
+key == "dpc" && $us > 0 {
+	var m = time - $us / 2e6;
+	if (t0 == 0 || m < t0 || m > t1) {
+		lost += $n;
+		next;
+	}
+	var f = (m - t0) / (t1 - t0);
+	var la = la0 + f * (la1 - la0);
+	var lo = lo0 + f * (lo1 - lo0);
+	var h = slot(cellrow(la, size), cellcol(la, lo, size));
+	if (h < 0) {
+		lost += $n;
+		next;
+	}
+	row[h] = cellrow(la, size);
+	col[h] = cellcol(la, lo, size);
+	n[h] += $n;
+	us[h] += $us;
+	used += 1;
+}
+end {
+	var i = 0;
+	for (i = 0; i < 4096; i += 1)
+		if (us[i] > 0)
+			emit("gcell", row[i], col[i], fmt("%.7f", celllat(row[i], size)), fmt("%.7f", celllon(row[i], col[i], size)), size, n[i], us[i]);
+	emit("gridsum", used, lost);
+}
+budget 400000;

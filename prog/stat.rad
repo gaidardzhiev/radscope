@@ -1,0 +1,49 @@
+# Copyright (C) 2026 Ivan Gaydardzhiev
+# SPDX-License-Identifier: GPL-3.0-only
+
+# The default report of `radscope stat`, written in the language.
+# radscope run -n stat prog/stat.rad < stream
+var conf = 0.95;
+var alpha = 0.001;
+var learn = 3600;
+var track = 86400;
+var n = 0;
+var us = 0;
+var sens = 0;
+
+fn cpm(x) { return x * 6e7 / us; }
+
+fn flush() {
+	if (us <= 0)
+		return;
+	var bn = basen(0);
+	var bu = baseus(0);
+	emit("stat", n, us, fmt("%.3f", cpm(n)), fmt("%.3f", cpm(plo(n, conf))), fmt("%.3f", cpm(phi(n, conf))), conf, verdict(n, us, bn, bu, alpha), "dpc");
+	if (sens > 0)
+		emit("dose", fmt("%.4f", cpm(n) / sens), fmt("%.4f", cpm(plo(n, conf)) / sens), fmt("%.4f", cpm(phi(n, conf)) / sens), fmt("%.3f", sens), "estimate", "stat");
+	else
+		emit("dose", "-", "-", "-", "-", "unavailable", "stat");
+	if (basest(0) == 0)
+		emit("base", ln_(0), ln_(1), "-", "-", "-", "learning", "dpc");
+	else
+		emit("base", bn, bu, fmt("%.3f", bn * 6e7 / bu), fmt("%.3f", plo(bn, conf) * 6e7 / bu), fmt("%.3f", phi(bn, conf) * 6e7 / bu),
+			basest(0) == 1 ? "ok" : basest(0) == 2 ? "held" : "drift", "dpc");
+	n = 0;
+	us = 0;
+}
+
+var seenn = 0;
+var seenus = 0;
+fn ln_(i) { return i ? seenus : seenn; }
+
+begin { basecfg(0, learn, track); }
+key == "cfg" && @name == "tubeSensitivity" { sens = isnan($value) ? 0 : $value; }
+key == "dpc" && $us > 0 {
+	n += $n;
+	us += $us;
+	seenn += $n;
+	seenus += $us;
+	base(0, $n, $us);
+}
+every 60 { flush(); }
+end { flush(); }

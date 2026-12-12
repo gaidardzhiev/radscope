@@ -1,0 +1,98 @@
+throughput	src fake	6.828e+05	records/s
+throughput	merge	3.212e+06	records/s
+cpu	merge	0.3111	us/record
+memory	merge	444	KiB peak
+throughput	stat	9.251e+05	records/s
+cpu	stat	1.08	us/record
+memory	stat	524	KiB peak
+throughput	detect	2.776e+06	records/s
+cpu	detect	0.3599	us/record
+memory	detect	1292	KiB peak
+throughput	run stat.rad	6.513e+05	records/s
+cpu	run stat.rad	1.533	us/record
+memory	run stat.rad	672	KiB peak
+throughput	cells	1.065e+05	records/s
+cpu	cells	9.387	us/record
+memory	cells	2.758e+04	KiB peak
+throughput	alert	2.46e+06	records/s
+cpu	alert	0.4052	us/record
+memory	alert	532	KiB peak
+throughput	view strip	1.791e+06	records/s
+cpu	view strip	0.5576	us/record
+memory	view strip	8612	KiB peak
+archive	simulated counter and position, 1 s	13.82	MiB/day
+archive	driver with the emulator, 1 s	29.6	MiB/day
+cpu	src gc03, 1 s	0.05749	% of one core
+memory	src gc03	544	KiB peak
+frames	view strip 80x24	297.1	frames/s, as fast as possible
+protocol	view strip 80x24	43.02	bytes/frame
+memory	view strip 80x24	2704	KiB peak
+frames	view strip 120x40	281.7	frames/s, as fast as possible
+protocol	view strip 120x40	50.91	bytes/frame
+memory	view strip 120x40	2832	KiB peak
+frames	view strip 200x60	255.4	frames/s, as fast as possible
+protocol	view strip 200x60	66.4	bytes/frame
+memory	view strip 200x60	3344	KiB peak
+frames	view hist 80x24	2021	frames/s, as fast as possible
+protocol	view hist 80x24	143.2	bytes/frame
+memory	view hist 80x24	2676	KiB peak
+frames	view hist 120x40	1662	frames/s, as fast as possible
+protocol	view hist 120x40	218	bytes/frame
+memory	view hist 120x40	2804	KiB peak
+frames	view hist 200x60	1164	frames/s, as fast as possible
+protocol	view hist 200x60	335.7	bytes/frame
+memory	view hist 200x60	3316	KiB peak
+frames	view grid 80x24	225.4	frames/s, as fast as possible
+protocol	view grid 80x24	39.84	bytes/frame
+memory	view grid 80x24	3212	KiB peak
+frames	view grid 120x40	220.3	frames/s, as fast as possible
+protocol	view grid 120x40	41.34	bytes/frame
+memory	view grid 120x40	1548	KiB peak
+frames	view grid 200x60	213.6	frames/s, as fast as possible
+protocol	view grid 200x60	41.97	bytes/frame
+memory	view grid 200x60	2060	KiB peak
+frames	view map 80x24	134.5	frames/s, as fast as possible
+protocol	view map 80x24	2600	bytes/frame
+memory	view map 80x24	2984	KiB peak
+frames	view map 120x40	133.9	frames/s, as fast as possible
+protocol	view map 120x40	4082	bytes/frame
+memory	view map 120x40	4776	KiB peak
+frames	view map 200x60	129.6	frames/s, as fast as possible
+protocol	view map 200x60	6626	bytes/frame
+memory	view map 200x60	3624	KiB peak
+frames	ui monitor 80x24, limit 10	9.439	frames/s
+terminal	ui monitor 80x24, limit 10	3.437	KiB/s
+cpu	ui monitor 80x24, limit 10	4.74	% of one core, all processes
+memory	ui monitor 80x24, limit 10	5447	KiB proportional, all processes
+frames	ui monitor 120x40, limit 10	9.437	frames/s
+terminal	ui monitor 120x40, limit 10	6.324	KiB/s
+cpu	ui monitor 120x40, limit 10	5.4	% of one core, all processes
+memory	ui monitor 120x40, limit 10	5818	KiB proportional, all processes
+frames	ui monitor 200x60, limit 10	9.433	frames/s
+terminal	ui monitor 200x60, limit 10	10.79	KiB/s
+cpu	ui monitor 200x60, limit 10	5.889	% of one core, all processes
+memory	ui monitor 200x60, limit 10	6575	KiB proportional, all processes
+frames	ui monitor 80x24, limit 60	43.2	frames/s
+terminal	ui monitor 80x24, limit 60	9.914	KiB/s
+cpu	ui monitor 80x24, limit 60	9.288	% of one core, all processes
+memory	ui monitor 80x24, limit 60	5438	KiB proportional, all processes
+frames	ui monitor 120x40, limit 60	43.42	frames/s
+terminal	ui monitor 120x40, limit 60	9.897	KiB/s
+cpu	ui monitor 120x40, limit 60	10.12	% of one core, all processes
+memory	ui monitor 120x40, limit 60	5802	KiB proportional, all processes
+frames	ui monitor 200x60, limit 60	43.45	frames/s
+terminal	ui monitor 200x60, limit 60	29.59	KiB/s
+cpu	ui monitor 200x60, limit 60	14.7	% of one core, all processes
+memory	ui monitor 200x60, limit 60	6580	KiB proportional, all processes
+frames	ui survey 80x24, limit 10	9.595	frames/s
+terminal	ui survey 80x24, limit 10	5.456	KiB/s
+cpu	ui survey 80x24, limit 10	14.55	% of one core, all processes
+memory	ui survey 80x24, limit 10	4.122e+04	KiB proportional, all processes
+frames	ui survey 120x40, limit 10	9.66	frames/s
+terminal	ui survey 120x40, limit 10	21.6	KiB/s
+cpu	ui survey 120x40, limit 10	15.39	% of one core, all processes
+memory	ui survey 120x40, limit 10	3.897e+04	KiB proportional, all processes
+frames	ui survey 200x60, limit 10	9.597	frames/s
+terminal	ui survey 200x60, limit 10	34.72	KiB/s
+cpu	ui survey 200x60, limit 10	17.07	% of one core, all processes
+memory	ui survey 200x60, limit 10	3.875e+04	KiB proportional, all processes

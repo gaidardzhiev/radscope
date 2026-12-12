@@ -1,0 +1,35 @@
+# Copyright (C) 2026 Ivan Gaydardzhiev
+# SPDX-License-Identifier: GPL-3.0-only
+
+# Counts from pulse timestamps. A bin is written when the first pulse after it arrives;
+# bins without pulses lengthen the interval. A bin with lost pulses is not written.
+# Pulses, not counters, are the input: nothing here works on dpc records.
+var width = 1e6;
+var t0 = 0;
+var n = 0;
+var any = 0;
+var bad = 0;
+
+key == "session" || key == "gap" {
+	any = 0;
+	bad = 0;
+}
+key == "pdrop" { bad = 1; }
+key == "pulse" {
+	if (!any) {
+		any = 1;
+		t0 = $ticks;
+		n = 0;
+		next;
+	}
+	if ($ticks - t0 >= width) {
+		var k = floor(($ticks - t0) / width);
+		if (!bad)
+			emit("dpc", n, k * width, "ok", "-", "-");
+		bad = 0;
+		t0 += k * width;
+		n = 0;
+	}
+	n += 1;
+}
+key == "session" { emit("session", @4, @5, "bin", @7, width); }
