@@ -459,9 +459,15 @@ doc/protocol.md     experiments for a person with a counter
 doc/report.md       what was run, with numbers
 doc/decisions.md    choices and their reasons
 doc/open.md         outstanding validation and provenance work
+notes/              technical writings on the construction
 COPYING             the GNU General Public License, version 3
 NOTICE              parts from other projects and their licences
 ```
+
+## NOTES
+
+
+[Notes on RadScope](notes/notes-on-radscope.pdf) is a technical exposition of the construction and its implementation.
 
 ## SEE ALSO
 
