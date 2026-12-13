@@ -21,7 +21,7 @@ release)
 	cc=${CC:-}
 	[ -n "$cc" ] || { command -v musl-gcc >/dev/null 2>&1 && cc=musl-gcc || cc=gcc; }
 	bin=${OUT:-radscope}
-	$cc $std $warn -O2 ${CFLAGS:-} -static -Iout -o "$bin" src/*.c -lm
+	$cc $std $warn -O2 ${CFLAGS:-} -static -Wl,--no-dynamic-linker -Iout -o "$bin" src/*.c -lm
 	;;
 diag)
 	cc=${CC:-gcc}
